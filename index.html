@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>262 Price Predictor - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="8" fill="#173f2c"/><path d="M14 34 L32 16 L50 34" fill="none" stroke="#f2ead8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 30 V48 H44 V30" fill="none" stroke="#f2ead8" stroke-width="4" stroke-linejoin="round"/><path d="M26 42 L32 36 L38 39 L44 31" fill="none" stroke="#e0a83c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="31" r="2.6" fill="#e0a83c"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 262 - AI</p>
+    <h1>Price Predictor</h1>
+    <p class="sub">A linear regression model trained live in your browser on an embedded sample dataset of house sales. Enter a house's features and get a predicted price in INR, with the model's measured error shown next to it.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a local, classical machine-learning demo - plain linear regression, not a cloud LLM and not deep learning. The 48 house sales are synthetic sample data generated from a fixed formula with noise, embedded in the page. Predictions demonstrate the method; they are not a valuation of any real property.
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>House features</h2>
+      <form id="predictForm" novalidate>
+        <label>Built-up area (sq ft)
+          <input type="number" id="area" min="200" max="10000" step="10" value="1200" required>
+        </label>
+        <label>Bedrooms
+          <input type="number" id="bedrooms" min="1" max="10" step="1" value="3" required>
+        </label>
+        <label>Bathrooms
+          <input type="number" id="bathrooms" min="1" max="8" step="1" value="2" required>
+        </label>
+        <label>Age of house (years)
+          <input type="number" id="age" min="0" max="80" step="1" value="5" required>
+        </label>
+        <label>Distance to city centre (km)
+          <input type="number" id="distance" min="0" max="60" step="0.5" value="4" required>
+        </label>
+        <p class="error" id="formError" role="alert"></p>
+        <button type="submit" id="predictBtn">Predict price</button>
+        <button type="button" id="sampleBtn" class="ghost">Try a sample house</button>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Model report card</h2>
+      <p class="hint" id="trainInfo"></p>
+      <div class="metrics" id="metrics"></div>
+      <h3>What the model learned</h3>
+      <p class="hint">Each coefficient is the price change in INR for one extra unit of that feature, holding the others fixed. Signs should match common sense: area and rooms push price up, age and distance pull it down.</p>
+      <div class="tableWrap"><table id="coefTable"></table></div>
+      <p class="equation" id="equation"></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Actual vs predicted (held-out test houses)</h2>
+    <p class="hint">Each dot is a test house the model never trained on. Dots on the dashed line would be perfect predictions; the spread around it is the model's real error on unseen data.</p>
+    <div id="chart"></div>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary>See the full embedded sample dataset (48 synthetic sales)</summary>
+      <div class="tableWrap"><table id="dataTable"></table></div>
+    </details>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
